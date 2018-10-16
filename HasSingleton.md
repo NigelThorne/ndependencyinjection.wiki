@@ -1,7 +1,10 @@
 ```C#
-ISystemDefinition system = new SystemDefinition(); system.HasSingleton().Provides();
+ISystemDefinition system = new SystemDefinition(); 
 
-IBanana banana1 = system.Get(); IBanana banana2 = system.Get();
+system.HasSingleton<Banana>().Provides<IBanana>();
+
+IBanana banana1 = system.Get<IBanana>(); 
+IBanana banana2 = system.Get<IBanana>();
 
 Assert.AreSame(banana1, banana2); 
 ```

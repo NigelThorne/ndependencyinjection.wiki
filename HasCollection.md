@@ -7,7 +7,7 @@ ISystemDefinition system = new SystemDefinition();
 
 system.HasCollection(bananaBuilder, appleBuilder, pearBuilder).Provides<IFruit[]>();
 
-IFruit[] fruits = system.Get();
+IFruit[] fruits = system.Get<IFruit[]>();
 
 Assert.AreEqual(3, fruits.Length());
 ```

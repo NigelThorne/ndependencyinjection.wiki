@@ -16,9 +16,10 @@ ISubsystemBuilder bananaBuilder = new BananaBuilder();
 
 ISystemDefinition system = new SystemDefinition();
 
-system.HasSubsystem(bananaBuilder) .Provides() .Provides();
+system.HasSubsystem(bananaBuilder).Provides<IFruit>().Provides<IFruitHolder>();
 
-IFruit fruit = system.Get(); IFruitHolder fruitHolder = system.Get(); 
+IFruit fruit = system.Get<IFruit>(); 
+IFruitHolder fruitHolder = system.Get<IFruitHolder>(); 
 ```
 
 Any Get's for types provided by the subsystem are passed on to the subsystem to resolve.

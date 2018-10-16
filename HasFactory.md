@@ -1,6 +1,10 @@
 ```C#
 ISystemDefinition system = new SystemDefinition();
-system.HasFactory().Provides();
-IBanana b1 = system.Get(); IBanana b2 = system.Get();
+system.HasFactory<Banana>().Provides<IBanana>();
+
+IBanana b1 = system.Get<IBanana>(); 
+IBanana b2 = system.Get<IBanana>();
+
 Assert.AreNotEqual(b1,b2); 
+
 ```

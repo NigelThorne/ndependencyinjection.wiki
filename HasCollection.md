@@ -1,9 +1,11 @@
 ```C#
-ISubsystemBuilder bananaBuilder = new BananaBuilder(); ISubsystemBuilder appleBuilder = new AppleBuilder(); ISubsystemBuilder pearBuilder = new PearBuilder();
+ISubsystemBuilder bananaBuilder = new BananaBuilder(); 
+ISubsystemBuilder appleBuilder = new AppleBuilder(); 
+ISubsystemBuilder pearBuilder = new PearBuilder();
 
 ISystemDefinition system = new SystemDefinition();
 
-system.HasCollection(bananaBuilder, appleBuilder, pearBuilder).Provides();
+system.HasCollection(bananaBuilder, appleBuilder, pearBuilder).Provides<IFruit[]>();
 
 IFruit[] fruits = system.Get();
 

@@ -1,5 +1,7 @@
 # Introduction
-When more than one class wants to be an Observer of another class then your need to handle a list of observers. When you have more than one class with multiple observers, you have symantic duplication. This pattern solves that.
+Note: This is more correctly called the MediatorPattern.
+
+When more than one class wants to be an Observer of another class then your need to handle a list of observers. When you have more than one class with multiple observers, you have semantic duplication. This pattern solves that.
 
 ## Details
 If you have more than once Observer implementing the IAObserver interface, then rather than class A having a list of observers, you can have a Broadcaster.

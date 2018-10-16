@@ -23,3 +23,5 @@ IFruitHolder fruitHolder = system.Get<IFruitHolder>();
 ```
 
 Any Get's for types provided by the subsystem are passed on to the subsystem to resolve.
+
+This effectively also gives you the ability to have mixins in C#.
